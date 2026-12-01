@@ -1,10 +1,12 @@
 package trecker.v2_2;
 import java.util.ArrayList;
-//https://github.com/practicetasks/java-task-tracker
+//https://github.com/practicetasks/java-task-tracker-2
 public class Main2_2 {
     public static void main(String[] args) {
         ITaskManager manager = Managers.getDefault();
-
+        
+        IHistoryManager managerHistory = Managers.getDefaultHistory();
+        
         System.out.println("Пустые задачи: ");
         printAll(manager);
 
@@ -92,11 +94,15 @@ public class Main2_2 {
 
         System.out.println("Итог: " + manager.getAllTasks().size() + "/"
                 + manager.getAllEpics().size() + "/" + manager.getAllSubtasks().size());
+        
+       System.out.println("Итог history : " +  managerHistory.getHistory());
+
 
     }
     private static void printAll(ITaskManager manager) {
         System.out.println("Задачи: " + manager.getAllTasks());
         System.out.println("Эпики: " + manager.getAllEpics());
         System.out.println("Подзадачи: " + manager.getAllSubtasks());
+//        System.out.println("получить источри: " + managerHistory  .getHistory());
     }
 }
