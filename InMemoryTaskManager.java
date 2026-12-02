@@ -15,10 +15,13 @@ public class InMemoryTaskManager implements ITaskManager{
         epics = new HashMap<>();
         subtasks = new HashMap<>();
     }
-    
-    IHistoryManager inMemoryHistoryManager = Managers.getDefaultHistory();
+        
+    IHistoryManager hist = Managers.getDefaultHistory();
 
+   // IHistoryManager hist = new InMemoryHistoryManager();
     
+
+   
     // --- Методы для обычных задач ---
     public ArrayList<Task> getAllTasks() { 
         if(tasks !=null){
@@ -32,7 +35,7 @@ public class InMemoryTaskManager implements ITaskManager{
         tasks.clear();
     }
     public Task getTaskById(int id) { 
-        inMemoryHistoryManager.addHistory(tasks.get(id));
+        hist.addHistory(tasks.get(id));
        return tasks.get(id);
 
     } 
@@ -72,7 +75,7 @@ public class InMemoryTaskManager implements ITaskManager{
      }
     
     public Epic getEpicById(int id){
-        inMemoryHistoryManager.addHistory(epics.get(id));
+        hist.addHistory(epics.get(id));
         return epics.get(id);
     }
      
@@ -130,7 +133,7 @@ public class InMemoryTaskManager implements ITaskManager{
     }
        
     public Subtask getSubtaskById(int id) { 
-        inMemoryHistoryManager.addHistory(subtasks.get(id));
+        hist.addHistory(subtasks.get(id));
         return subtasks.get(id);
     }
     public void createSubtask(Subtask subtask) {
@@ -209,4 +212,10 @@ public class InMemoryTaskManager implements ITaskManager{
     epics.put(updatedEpic.getTaskid(), updatedEpic);
   
     }
+    
+    public  List<Task>  getHistoryManager(){
+        return hist.getHistory();
+    }
+    
+    
 }
