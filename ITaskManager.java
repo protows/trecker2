@@ -37,4 +37,6 @@ public interface ITaskManager {
     public ArrayList<Subtask> getSubtasksOfEpic(int epicId);
     
     void updateEpicStatus(int epicId);
+    
+    public  List<Task>  getHistoryManager();
 }
