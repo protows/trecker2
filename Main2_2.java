@@ -5,7 +5,7 @@ public class Main2_2 {
     public static void main(String[] args) {
         ITaskManager manager = Managers.getDefault();
         
-        IHistoryManager managerHistory = Managers.getDefaultHistory();
+       //IHistoryManager managerHistory = Managers.getDefaultHistory();
         
         System.out.println("Пустые задачи: ");
         printAll(manager);
@@ -95,7 +95,9 @@ public class Main2_2 {
         System.out.println("Итог: " + manager.getAllTasks().size() + "/"
                 + manager.getAllEpics().size() + "/" + manager.getAllSubtasks().size());
         
-       System.out.println("Итог history : " +  managerHistory.getHistory());
+        //manager.getDefaultHistory();
+        //InMemoryTaskManager.getHistoryManager();
+       System.out.println("Итог history : " +  manager.getHistoryManager());
 
 
     }
