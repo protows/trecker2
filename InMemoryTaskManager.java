@@ -23,6 +23,7 @@ public class InMemoryTaskManager implements ITaskManager{
 
    
     // --- Методы для обычных задач ---
+    @Override
     public ArrayList<Task> getAllTasks() { 
         if(tasks !=null){
             return new ArrayList<>(subtasks.values());
@@ -31,14 +32,19 @@ public class InMemoryTaskManager implements ITaskManager{
 
         }
      }
+    
+    @Override
     public void deleteAllTasks() {
         tasks.clear();
     }
+    
+    @Override
     public Task getTaskById(int id) { 
         hist.addHistory(tasks.get(id));
        return tasks.get(id);
-
-    } 
+    }
+    
+    @Override
     public void createTask(Task task) {
         int id = generatorId++;
         if(tasks.containsKey(id)){
@@ -47,12 +53,16 @@ public class InMemoryTaskManager implements ITaskManager{
         task.setTaskid(id);
         tasks.put(id, task);   
     }
+    
+    @Override
     public void updateTask(Task task) {
         int id = task.getTaskid();
         if (tasks.containsKey(id)) {
             tasks.put(id, task);
         }
     }
+    
+    @Override
     public void deleteTaskById(int id) {
         if (tasks.containsKey(id)) {
         tasks.remove(id);
@@ -60,10 +70,13 @@ public class InMemoryTaskManager implements ITaskManager{
     }
     
     // --- Методы для эпиков ---
+    @Override
     public void removeAllEpics(){
         subtasks.clear(); 
              epics.clear();
     }
+    
+    @Override
     public ArrayList<Epic> getAllEpics(){
         if(epics !=null){
                      return new ArrayList<>(epics.values()); 
@@ -74,11 +87,13 @@ public class InMemoryTaskManager implements ITaskManager{
         
      }
     
+    @Override
     public Epic getEpicById(int id){
         hist.addHistory(epics.get(id));
         return epics.get(id);
     }
      
+   @Override 
    public void updateEpic(Epic epic){
         int id = epic.getTaskid();
         if (epics.containsKey(id)) {
@@ -86,6 +101,8 @@ public class InMemoryTaskManager implements ITaskManager{
            updateEpicStatus(id);
         }
    }
+   
+   @Override
    public void removeEpicById(int id){
        ArrayList<Integer> subtaskIds = epics.get(id).getAllIdsSubsTaksOfEpic();
        for(int i=0; i< subtaskIds.size(); i++){
@@ -94,6 +111,7 @@ public class InMemoryTaskManager implements ITaskManager{
        epics.remove(id);
    }
    
+   @Override
    public void createEpic(Epic epic) {
     int id = generatorId++;
     if(epics.containsKey(id)){
@@ -103,7 +121,8 @@ public class InMemoryTaskManager implements ITaskManager{
     epics.put(id, epic);
    }
     
-     public void deleteSubtasksInEpic(Integer epicid){
+   @Override
+    public void deleteSubtasksInEpic(Integer epicid){
        ArrayList<Integer> subtaskIds = epics.get(epicid).getAllIdsSubsTaksOfEpic();
        for(int i=0; i< subtaskIds.size(); i++){
            subtasks.remove(subtaskIds.get(i));
@@ -113,6 +132,7 @@ public class InMemoryTaskManager implements ITaskManager{
      
      ////////////
     // --- Методы для подзадач -------------------
+    @Override
     public ArrayList<Subtask> getAllSubtasks( ) { 
        
         if(subtasks !=null){
@@ -122,6 +142,8 @@ public class InMemoryTaskManager implements ITaskManager{
         }
         
     }
+    
+    @Override
     public void deleteAllSubtasks() {
         for(Epic epic: epics.values()){
             epic.getAllIdsSubsTaksOfEpic().clear();
@@ -131,11 +153,14 @@ public class InMemoryTaskManager implements ITaskManager{
         }
         subtasks.clear();
     }
-       
+    
+    @Override
     public Subtask getSubtaskById(int id) { 
         hist.addHistory(subtasks.get(id));
         return subtasks.get(id);
     }
+    
+    @Override
     public void createSubtask(Subtask subtask) {
         Epic epic = epics.get(subtask.getEpicId());
         if(epic==null){
@@ -150,6 +175,8 @@ public class InMemoryTaskManager implements ITaskManager{
         epic.getAllIdsSubsTaksOfEpic().add(id);
         updateEpicStatus(epic.getTaskid());
     }
+    
+    @Override
     public void updateSubtask(Subtask subTaskItem) {
         int id = subTaskItem.getTaskid();
          if (subtasks.containsKey(id)) {
@@ -157,12 +184,15 @@ public class InMemoryTaskManager implements ITaskManager{
         }
         
     }
+    
+    @Override
     public void deleteSubtaskById(Subtask subTaskItem) {
         epics.get(subTaskItem.getEpicId()).getAllIdsSubsTaksOfEpic().remove(subTaskItem.getTaskid());
         updateEpicStatus(subTaskItem.getEpicId());
         subtasks.remove(subTaskItem.getTaskid());
     }
     
+    @Override
     public ArrayList<Subtask> getSubtasksOfEpic(int epicId) { 
          Epic epic = epics.get(epicId);
         if (epic == null) {
@@ -178,6 +208,7 @@ public class InMemoryTaskManager implements ITaskManager{
         return result;
     }
     
+    @Override
     public void updateEpicStatus(int epicId) {
         Epic  epicIdCommon =  epics.get(epicId);
     ArrayList<Integer> subtaskIds = epicIdCommon.getAllIdsSubsTaksOfEpic();
@@ -213,6 +244,7 @@ public class InMemoryTaskManager implements ITaskManager{
   
     }
     
+    @Override
     public  List<Task>  getHistoryManager(){
         return hist.getHistory();
     }
