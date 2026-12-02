@@ -1,7 +1,9 @@
 package trecker.v2_2;
 
 public class Managers {
-    private static final IHistoryManager history = new InMemoryHistoryManager();
+    //private static final IHistoryManager history = new InMemoryHistoryManager();
+    
+
     private Managers(){}
 
     public static ITaskManager getDefault(){
@@ -9,6 +11,6 @@ public class Managers {
     }
     
     public static IHistoryManager getDefaultHistory(){
-        return history;
+        return new InMemoryHistoryManager();
     } 
 }
